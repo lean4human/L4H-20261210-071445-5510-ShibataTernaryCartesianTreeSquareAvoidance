@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index zero is included, and each natural start has both adjacent windows because w is defined at every natural number.",
+      "clause": "infinite-ternary-word",
+      "conclusion": "The goal asks for an actual infinite word that satisfies all of the shape inequalities in the selected Cartesian-tree cell.",
+      "definitions": "Nat indexes the one-sided infinite word from zero, and Fin 3 gives the three letters with numerical values zero, one and two.",
+      "dependencies": "The translation uses the paper’s zero-based word convention in Section 2 and the ternary row of its Cartesian-tree tables.",
+      "hypotheses": "The word takes values in the prescribed ordered ternary alphabet. Every natural start is covered and the requirement triggers for 3 ≤ h.",
+      "nonvacuity": "The alphabet has three letters and the space of total words contains constant words. Such words fail the shape test at i = 0 and h = 3.",
+      "quantifiers": "One word w is existentially chosen before the universal quantifiers on i and h, so the same witness handles every admissible pair.",
+      "scope_and_credit": "Shibata, Mieno, Köppl and Inenaga pose the existence problem. The fixed TrureTuring witness is credited separately as the affirmative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 and h = 3 the first factor uses indices 0, 1, 2 and the second uses indices 3, 4, 5.",
+      "clause": "half-open-factors",
+      "conclusion": "The intervals end at i + h and i + 2h, respectively, and each excludes its right endpoint. The intervals meet exactly at the boundary.",
+      "definitions": "The Lean tree function takes a start and a length. It reads offsets from zero through length minus one, encoding the half-open window.",
+      "dependencies": "The window convention follows Section 2, where x[i..j) consists of the letters at positions i through j minus one.",
+      "hypotheses": "The two starts are i and i + h. Since w is total on Nat, both windows exist with no additional upper bound on the start.",
+      "nonvacuity": "For any admissible h, there are exactly h letters in each factor. Their adjacency holds without omitting or repeating a boundary letter.",
+      "quantifiers": "For each natural start i and each admissible h, the target constructs two windows of length h from the same total word.",
+      "scope_and_credit": "The manuscript’s colon notation denotes the same factors as the bracket-and-parenthesis notation of Shibata and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton retains offset zero and gives two empty children. At either end of a longer window, the corresponding side has length zero.",
+      "clause": "leftmost-minimum",
+      "conclusion": "The left subtree uses start i and length r. The right subtree uses start i + r + 1 and length last minus r. The root belongs to neither side.",
+      "definitions": "The scan begins at offset zero and updates the retained offset only for a strictly smaller Fin value. Equal minima therefore keep the earlier offset.",
+      "dependencies": "Table 1 identifies Cartesian-tree equivalence with reference [8]. The cited definition and the archive specify leftmost-minimum splitting.",
+      "hypotheses": "A nonempty window has length last + 1. The lemma shibataMinIndex_le bounds its root offset r by last, so r lies in that window.",
+      "nonvacuity": "Repeated letters occur in ternary words. The strict comparison handles those ties and sends both remaining letters of a constant length-three window into the right subtree.",
+      "quantifiers": "The root scan applies to every nonempty window and repeats at every nonempty subtree reached by either recursive call.",
+      "scope_and_credit": "The manuscript uses the Cartesian-tree equivalence cited from Park, Amir, Landau and Park. Shibata and coauthors supply the square-avoidance question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty subwindow yields empty. A node with only a left child and a node with only a right child have different ordered shapes.",
+      "clause": "ordered-unlabeled-shape",
+      "conclusion": "Equality of the resulting values compares the full ordered unlabeled trees, including where the left and right child shapes appear.",
+      "definitions": "The constructors are empty and node with ordered left and right children. Node contains no letter value or stored position.",
+      "dependencies": "The inductive type represents the ordered recursion in Cartesian-tree equivalence, as cited in the source table and specified by the archive.",
+      "hypotheses": "The input word supplies letters for the root computation. Letters can repeat and are compared in the fixed order on Fin 3.",
+      "nonvacuity": "Different letter strings may share a shape. For example, the nondecreasing length-three factors 001 and 012 both give a right chain.",
+      "quantifiers": "Every call of the Cartesian-tree function returns a shape, and the target compares the shapes of the two windows for each admissible pair.",
+      "scope_and_credit": "Park and coauthors supply the tree equivalence cited by Shibata and coauthors. The Lean data type implements that equivalence for this cell.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exact threshold h = 3 is included. At h = 2 the premise is false and the target imposes no comparison for that pair of factors.",
+      "clause": "inclusive-half-length-cutoff",
+      "conclusion": "Shape equality is excluded at every total length of the form 2h with h at least three, so even lengths six and above all count.",
+      "definitions": "Each candidate square has two adjacent halves of length h. Its total length is twice h and the source selects the parameter ℓ = 3.",
+      "dependencies": "The selected column in Tables 1 and 2 is interpreted by the inclusive ℓ⁺-square length condition stated in Section 2.",
+      "hypotheses": "The paper’s Section 2 imposes total length at least 2ℓ. At ℓ = 3 this is 2h ≥ 6, equivalent to 3 ≤ h for natural h.",
+      "nonvacuity": "At every start there is a pair with h = 3, and there are pairs at arbitrarily large lengths because the underlying word is infinite.",
+      "quantifiers": "The universal half-length ranges over all natural values and the implication imposes the comparison whenever the lower bound holds.",
+      "scope_and_credit": "The half-length cutoff belongs to the selected Shibata et al. ternary cell. Their binary cell at half-length four is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shape comparison applies at the initial start i = 0 and the smallest admitted h = 3, as well as at every later start and larger half-length.",
+      "clause": "adjacent-shape-inequality",
+      "conclusion": "Forbidding a square means excluding equality of these two shapes. Lean uses the inequality of precisely the two computed shape values.",
+      "definitions": "A square in the selected equivalence model consists of two consecutive equal-length factors whose ordered Cartesian-tree shapes agree.",
+      "dependencies": "The conclusion combines the Cartesian-tree equivalence model in Table 1 with the universal avoidance convention in Section 2.",
+      "hypotheses": "Both trees refer to the same w and the same length h. The second tree begins exactly h positions after the first begins.",
+      "nonvacuity": "A word beginning with six equal letters fails this precise instance. Its two length-three halves have the same right-chain shape.",
+      "quantifiers": "For the same existentially chosen word and for every i and h satisfying the stated cutoff, the two computed shapes must differ.",
+      "scope_and_credit": "The original authors conjecture existence for this model and cell in Table 2. The upstream theorem is credited as a proof of the full existence claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c782190e92cfe0b9490247088be8c0879e0080a0b1541f5e93c552a2af4f686c",
+  "repository": "lean4human/L4H-20261210-071445-5510-ShibataTernaryCartesianTreeSquareAvoidance",
+  "reviewer_operation": "site-review-mFodZ5hIQoW4YmSfIm_Z235iE0McGO903HNKxxtWNYo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Table 1 identifies the open Cartesian-tree case at alphabet size three and cutoff three. Table 2 conjectures an infinite word for that same cell. Section 2 supplies zero-based half-open factors and the inclusive total-length bound of twice the cutoff. The six anchors account for the single infinite witness, all starting positions, both equal-length consecutive windows, the cited leftmost-minimum rule, ordered unlabeled shape equality and the required inequality at every half-length from three onward. The proposition in the frozen Lean target includes the complete conjecture at this cell.",
+  "source_digest": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f",
+  "target_id": "proposition"
+}

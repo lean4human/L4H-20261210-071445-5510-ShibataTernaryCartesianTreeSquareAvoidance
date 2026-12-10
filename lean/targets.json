@@ -24,6 +24,30 @@
           "value": "该情形确定是否有无限三元词能避开所有长度至少为六的笛卡尔树平方。在相同长度下界下，表中二元词的最大长度为 29。"
         }
       },
+      "review": {
+        "boundary_cases": "The formula includes i = 0 and h = 3. The tree recursion includes zero-length subwindows and sends equal minima to the earliest position.",
+        "correspondence": {
+          "conclusion": "The two adjacent factors of each admissible length must have different Cartesian-tree shapes, exactly the condition for avoiding squares in the selected model.",
+          "correspondence": "The two start-and-length arguments are (i,h) and (i+h,h). The strict root update keeps the first minimum, and Lean inequality excludes a matching pair of shapes.",
+          "definitions": "The word is a total natural-indexed ternary sequence. Windows are half-open and their ordered unlabeled trees split recursively at the first minimum.",
+          "hypotheses": "There is one witness over a fixed totally ordered alphabet of three letters. The comparison applies at every natural start and every half-length of at least three.",
+          "reviewer": "site-review-mFodZ5hIQoW4YmSfIm_Z235iE0McGO903HNKxxtWNYo",
+          "scope": "This review concerns the single ternary Table 2 cell and the corresponding Table 1 open case. The binary cutoff-four case is separately posed on those same pages.",
+          "source_statement": "Tables 1 and 2 of arXiv:2607.00674v2 identify the open and conjecturally infinite Cartesian-tree entry at alphabet size three and half-length cutoff three."
+        },
+        "dependencies": "Section 2 gives half-open notation and the inclusive total-length cutoff. Table 1 cites Park et al. for the tree model. The formal target imports Mathlib.",
+        "domains": "Nat gives nonnegative starts and half-lengths. Fin 3 realizes the ordered ternary alphabet by the values zero, one and two.",
+        "evidence": {
+          "audit_sha256": "763a6e94d8ba05e4bd353ceab081d1ff5109135d48346ed92bf3df1845ce8bc5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c782190e92cfe0b9490247088be8c0879e0080a0b1541f5e93c552a2af4f686c"
+        },
+        "nonvacuity": "Every word has windows at the threshold. For a constant word the two trees at the initial start coincide, so avoidance excludes concrete words.",
+        "preparer": "site-publication-2384486cbdf777119d65ee4e4ef50b175b87a86f",
+        "reviewer": "site-review-mFodZ5hIQoW4YmSfIm_Z235iE0McGO903HNKxxtWNYo",
+        "source_sha256": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f",
+        "target_digest": "3d037c658144ad0ba00fb3ba8e2fdd3b584c60f959728fa9be2c695c0b9b12b7"
+      },
       "source": {
         "authors": [
           "Hiroki Shibata",
@@ -37,7 +61,7 @@
         "revision": "2384486cbdf777119d65ee4e4ef50b175b87a86f",
         "sha256": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d037c658144ad0ba00fb3ba8e2fdd3b584c60f959728fa9be2c695c0b9b12b7"
     }
   }
