@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071445-5510-ShibataTernaryCartesianTreeSquareAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a one-sided infinite word $w:\\mathbb{N}\\to\\{0,1,2\\}$ such that for every starting index $i\\ge 0$ and every integer half-length $h\\ge 3$, the two adjacent factors have different Cartesian trees?\n\n$$\\operatorname{CT}(w[i:i+h])\\ne\\operatorname{CT}(w[i+h:i+2h]).$$",
+          "title": "Shibata et al.’s ternary Cartesian-tree square avoidance conjecture at minimum half-length three",
+          "value": "The cell determines whether an infinite ternary word can avoid every Cartesian-tree square of length at least six. At the same cutoff the binary entry has maximum length 29."
+        },
+        "zh": {
+          "statement": "是否存在单侧无限词 $w:\\mathbb{N}\\to\\{0,1,2\\}$，使得对每个起点 $i\\ge 0$ 与每个整数半长 $h\\ge 3$，下列两个相邻因子的笛卡尔树均不同？\n\n$$\\operatorname{CT}(w[i:i+h])\\ne\\operatorname{CT}(w[i+h:i+2h]).$$",
+          "title": "Shibata 等人的三元词笛卡尔树平方避免猜想（半长至少为三）",
+          "value": "该情形确定是否有无限三元词能避开所有长度至少为六的笛卡尔树平方。在相同长度下界下，表中二元词的最大长度为 29。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hiroki Shibata",
+          "Takuya Mieno",
+          "Dominik Köppl",
+          "Shunsuke Inenaga"
+        ],
+        "locator": "Table 1, printed and PDF p. 2, and Table 2, printed and PDF p. 11, Cartesian-Tree Equivalence, row σ = 3 and column ℓ = 3. The length convention is in §2, printed and PDF p. 3.",
+        "path": "README.md",
+        "prior_credit": "Shibata, Mieno, Köppl, and Inenaga mark this case as open and conjecture an infinite word. TrureTuring’s shibata_ternary_witness proves existence for the full ternary case at half-length at least three.",
+        "revision": "2384486cbdf777119d65ee4e4ef50b175b87a86f",
+        "sha256": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f"
+      },
+      "state": "preparing",
+      "target_digest": "3d037c658144ad0ba00fb3ba8e2fdd3b584c60f959728fa9be2c695c0b9b12b7"
+    }
+  }
 }
