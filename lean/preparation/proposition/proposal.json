@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a one-sided infinite word $w:\\mathbb{N}\\to\\{0,1,2\\}$ such that for every starting index $i\\ge 0$ and every integer half-length $h\\ge 3$",
+      "id": "infinite-ternary-word",
+      "lean_fragment": "∃ w : Nat → Fin 3, ∀ i h : Nat, 3 ≤ h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factor $w[a:b]$ starts at $a$ and stops before $b$.",
+      "id": "half-open-factors",
+      "lean_fragment": "shibataCartesianTree w i h ≠ shibataCartesianTree w (i + h) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cartesian tree of a nonempty factor uses the leftmost occurrence of its smallest letter as the root and applies the same rule to the portions before and after it to obtain the left and right subtrees.",
+      "id": "leftmost-minimum",
+      "lean_fragment": "def shibataMinIndex (w : Nat → Fin 3) (i : Nat) : Nat → Nat\n  | 0 => 0\n  | last + 1 =>\n    let r := shibataMinIndex w i last\n    if (w (i + (last + 1))).val < (w (i + r)).val then last + 1 else r\n\ntheorem shibataMinIndex_le (w : Nat → Fin 3) (i last : Nat) :\n    shibataMinIndex w i last ≤ last := by\n  induction last with\n  | zero => simp [shibataMinIndex]\n  | succ last ih =>\n    simp only [shibataMinIndex]\n    split\n    · exact Nat.le_refl _\n    · exact Nat.le_succ_of_le ih\n\n/-- Split a window at its first minimum and recurse on both sides. -/\ndef shibataCartesianTree (w : Nat → Fin 3) (i n : Nat) : ShibataCartesianShape :=\n  match n with\n  | 0 => .empty\n  | last + 1 =>\n    let r := shibataMinIndex w i last\n    have hr := shibataMinIndex_le w i last\n    .node (shibataCartesianTree w i r) (shibataCartesianTree w (i + r + 1) (last - r))\ntermination_by n\ndecreasing_by all_goals dsimp [r]; omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty factor gives the empty tree. Compare the ordered unlabeled tree shapes.",
+      "id": "ordered-unlabeled-shape",
+      "lean_fragment": "inductive ShibataCartesianShape where\n  | empty\n  | node (left right : ShibataCartesianShape)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff applies to their total length $2h\\ge 6$.",
+      "id": "inclusive-half-length-cutoff",
+      "lean_fragment": "∀ i h : Nat, 3 ≤ h →\n    shibataCartesianTree w i h ≠ shibataCartesianTree w (i + h) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{CT}(w[i:i+h])\\ne\\operatorname{CT}(w[i+h:i+2h]).$$",
+      "id": "adjacent-shape-inequality",
+      "lean_fragment": "shibataCartesianTree w i h ≠ shibataCartesianTree w (i + h) h",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2384486cbdf777119d65ee4e4ef50b175b87a86f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture using one word on the natural numbers, half-open windows and ordered Cartesian-tree shapes with leftmost-minimum tie breaking.",
+      "credit": "Hiroki Shibata, Takuya Mieno, Dominik Köppl and Shunsuke Inenaga posed the ternary case in Tables 1 and 2 of Relaxation of Square-Freeness. Table 1 cites Park, Amir, Landau and Park for Cartesian-tree equivalence. TrureTuring’s pinned shibata_ternary_witness provides the affirmative solution.",
+      "motivation": "In the same Cartesian-tree column the binary maximum is 29. The ternary entry asks whether three ordered letters allow an infinite word at that cutoff.",
+      "statement": "Does there exist a one-sided infinite word $w:\\mathbb{N}\\to\\{0,1,2\\}$ such that for every starting index $i\\ge 0$ and every integer half-length $h\\ge 3$, the two adjacent factors have different Cartesian trees?\n\n$$\\operatorname{CT}(w[i:i+h])\\ne\\operatorname{CT}(w[i+h:i+2h]).$$",
+      "title": "Shibata et al.’s ternary Cartesian-tree square avoidance conjecture at minimum half-length three"
+    },
+    "zh": {
+      "contribution": "Lean 目标用一个定义在自然数上的三元词、半开因子及有序无标号树形表达猜想，并在最小字母多次出现时取最左位置。",
+      "credit": "Hiroki Shibata、Takuya Mieno、Dominik Köppl 与 Shunsuke Inenaga 在论文表 1 和表 2 提出三元情形。笛卡尔树等价沿用表 1 引用的 Park、Amir、Landau 与 Park 的定义。TrureTuring 的固定声明 shibata_ternary_witness 给出肯定解。",
+      "motivation": "采用笛卡尔树等价且半长至少为三时，表中的二元词最长为 29。本题问三个有序字母是否足以构成无限避免词。",
+      "statement": "是否存在单侧无限词 $w:\\mathbb{N}\\to\\{0,1,2\\}$，使得对每个起点 $i\\ge 0$ 与每个整数半长 $h\\ge 3$，下列两个相邻因子的笛卡尔树均不同？\n\n$$\\operatorname{CT}(w[i:i+h])\\ne\\operatorname{CT}(w[i+h:i+2h]).$$",
+      "title": "Shibata 等人的三元词笛卡尔树平方避免猜想（半长至少为三）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071445-5510-ShibataTernaryCartesianTreeSquareAvoidance",
+  "review_scope": {
+    "boundary_cases": "The formula includes i = 0 and h = 3. The tree recursion includes zero-length subwindows and sends equal minima to the earliest position.",
+    "correspondence": {
+      "conclusion": "The two adjacent factors of each admissible length must have different Cartesian-tree shapes, exactly the condition for avoiding squares in the selected model.",
+      "correspondence": "The two start-and-length arguments are (i,h) and (i+h,h). The strict root update keeps the first minimum, and Lean inequality excludes a matching pair of shapes.",
+      "definitions": "The word is a total natural-indexed ternary sequence. Windows are half-open and their ordered unlabeled trees split recursively at the first minimum.",
+      "hypotheses": "There is one witness over a fixed totally ordered alphabet of three letters. The comparison applies at every natural start and every half-length of at least three.",
+      "reviewer": "site-review-mFodZ5hIQoW4YmSfIm_Z235iE0McGO903HNKxxtWNYo",
+      "scope": "This review concerns the single ternary Table 2 cell and the corresponding Table 1 open case. The binary cutoff-four case is separately posed on those same pages.",
+      "source_statement": "Tables 1 and 2 of arXiv:2607.00674v2 identify the open and conjecturally infinite Cartesian-tree entry at alphabet size three and half-length cutoff three."
+    },
+    "dependencies": "Section 2 gives half-open notation and the inclusive total-length cutoff. Table 1 cites Park et al. for the tree model. The formal target imports Mathlib.",
+    "domains": "Nat gives nonnegative starts and half-lengths. Fin 3 realizes the ordered ternary alphabet by the values zero, one and two.",
+    "nonvacuity": "Every word has windows at the threshold. For a constant word the two trees at the initial start coincide, so avoidance excludes concrete words.",
+    "preparer": "site-publication-2384486cbdf777119d65ee4e4ef50b175b87a86f",
+    "reviewer": "site-review-mFodZ5hIQoW4YmSfIm_Z235iE0McGO903HNKxxtWNYo",
+    "source_sha256": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f",
+    "target_digest": "3d037c658144ad0ba00fb3ba8e2fdd3b584c60f959728fa9be2c695c0b9b12b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hiroki Shibata",
+      "Takuya Mieno",
+      "Dominik Köppl",
+      "Shunsuke Inenaga"
+    ],
+    "locator": "Table 1, printed and PDF p. 2, and Table 2, printed and PDF p. 11, Cartesian-Tree Equivalence, row σ = 3 and column ℓ = 3. The length convention is in §2, printed and PDF p. 3.",
+    "path": "README.md",
+    "prior_credit": "Shibata, Mieno, Köppl, and Inenaga mark this case as open and conjecture an infinite word. TrureTuring’s shibata_ternary_witness proves existence for the full ternary case at half-length at least three.",
+    "revision": "2384486cbdf777119d65ee4e4ef50b175b87a86f",
+    "sha256": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f"
+  },
+  "source_digest": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f",
+  "sources": {
+    "README.md": {
+      "sha256": "f2ac84c17e5a523793e1ba26dbccc8a1d221ee524fc9696b8b137a7672ffdc0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The shape retains the left and right subtrees and omits the letters. -/\ninductive ShibataCartesianShape where\n  | empty\n  | node (left right : ShibataCartesianShape)\n\n/-- Scan offsets 0 through the given last offset, keeping the earliest minimum. -/\ndef shibataMinIndex (w : Nat → Fin 3) (i : Nat) : Nat → Nat\n  | 0 => 0\n  | last + 1 =>\n    let r := shibataMinIndex w i last\n    if (w (i + (last + 1))).val < (w (i + r)).val then last + 1 else r\n\ntheorem shibataMinIndex_le (w : Nat → Fin 3) (i last : Nat) :\n    shibataMinIndex w i last ≤ last := by\n  induction last with\n  | zero => simp [shibataMinIndex]\n  | succ last ih =>\n    simp only [shibataMinIndex]\n    split\n    · exact Nat.le_refl _\n    · exact Nat.le_succ_of_le ih\n\n/-- Split a window at its first minimum and recurse on both sides. -/\ndef shibataCartesianTree (w : Nat → Fin 3) (i n : Nat) : ShibataCartesianShape :=\n  match n with\n  | 0 => .empty\n  | last + 1 =>\n    let r := shibataMinIndex w i last\n    have hr := shibataMinIndex_le w i last\n    .node (shibataCartesianTree w i r) (shibataCartesianTree w (i + r + 1) (last - r))\ntermination_by n\ndecreasing_by all_goals dsimp [r]; omega\n\ndef wishpool_target_prop : Prop :=\n  ∃ w : Nat → Fin 3, ∀ i h : Nat, 3 ≤ h →\n    shibataCartesianTree w i h ≠ shibataCartesianTree w (i + h) h\n",
+    "state": "preparing",
+    "target_digest": "3d037c658144ad0ba00fb3ba8e2fdd3b584c60f959728fa9be2c695c0b9b12b7"
+  },
+  "target_id": "proposition"
+}
