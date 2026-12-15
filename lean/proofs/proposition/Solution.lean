@@ -4,8 +4,8 @@ import D5.S1.Words.Cartesian.TernarySquareFreeCode
 
 open D5.S1.Words.Cartesian.TernarySquareFreeCode (Shape cartesian shibata_ternary_witness)
 
--- The fixed upstream equation exposes its private first-minimum scan.
-open private minIndex from D5.S1.Words.Cartesian.TernarySquareFreeCode.cartesian.eq_def
+-- The fixed upstream module declares the private first-minimum scan.
+open private minIndex from D5.S1.Words.Cartesian.TernarySquareFreeCode
 
 private theorem minIndex_agrees (w : Nat → Fin 3) (i last : Nat) :
     minIndex w i last = shibataMinIndex w i last := by
@@ -24,12 +24,13 @@ private theorem cartesianTree_agrees (w : Nat → Fin 3) (i n : Nat) :
     cases n with
     | zero => simp [shibataCartesianTree, cartesian, toUpstreamShape]
     | succ last =>
-      let r := shibataMinIndex w i last
-      have hr : r ≤ last := shibataMinIndex_le w i last
-      -- Align the first-minimum indices before applying the induction hypotheses.
+      let root := shibataMinIndex w i last
+      have root_le : root ≤ last := shibataMinIndex_le w i last
+      have left_agrees := ih root (by omega) i
+      have right_agrees := ih (last - root) (by omega) (i + root + 1)
       rw [shibataCartesianTree, cartesian]
       simp only [toUpstreamShape, minIndex_agrees]
-      rw [ih r (by omega) i, ih (last - r) (by omega) (i + r + 1)]
+      exact congrArg₂ Shape.node left_agrees right_agrees
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
